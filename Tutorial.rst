@@ -329,10 +329,10 @@ calls these “request options”. When a request option is matched, parsing
 stops immediately and Mangrove prints the requested information without
 trying to fill in the rest of ``Settings``.
 
-There are currently 2 kinds of requests: ``HelpRequests`` and
-``VersionRequests``. A help request is a request for help and usage
-information for our parser. A version request is for querying the
-program’s version.
+There are currently 2 kinds of requests supported by the UNIX scheme:
+help requests and version requests. A help request is a request for help
+and usage information for our parser. A version request is for querying
+the program’s version.
 
 .. code:: haskell
 
@@ -342,11 +342,11 @@ program’s version.
        opt_help =
          requestOption ["--help"]
          "Display help and usage information"
-         HelpRequest
+         helpRequest
        opt_version =
          requestOption ["--version"]
          "Display program version"
-         VersionRequest
+         versionRequest
 
 Running the Parser
 ------------------
@@ -357,13 +357,11 @@ details about the program. This metadata is passed in using a
 
 .. code:: haskell
 
-   -- Here the type variable @s@ is a phantom type that we can leave
-   -- undetermined.
-   programInfo :: ProgramInfo s
+   programInfo :: ProgramInfo
    programInfo = ProgramInfo
      { programName = "mkuser" -- The name of the program
-     , programVersion = makeVersion [0,1,2,3] -- The program version is "0.1.2.3"
      , programDesc = "Create user accounts" -- A short description of the program
+     , programVersion = makeVersion [0,1,2,3] -- The program version is "0.1.2.3"
      }
 
 The ``parseArguments`` function will run our parser with the arguments
